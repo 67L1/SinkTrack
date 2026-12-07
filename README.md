@@ -59,24 +59,16 @@ Download the **Qwen2.5-VL-7B-Instruct** model.
 ### Step 4: Run Inference
 **Important:** Ensure you are back in the `all_inference_codes` directory before proceeding.
 
-Navigate to the Qwen2.5-VL directory and run the inference scripts for different methods (Direct, CoT, and SinkTrack).
+Navigate to the Qwen2.5-VL directory and run the inference scripts for SinkTrack.
 
 ```bash
 cd qwen25vl
-
-# Run Direct Inference
-python direct.py
-
-# Run Chain-of-Thought (CoT) Inference
-python cot.py
 
 # Run SinkTrack Inference
 python run.py
 ```
 
 The results will be saved in the following directories:
-*   **Direct:** `qwen25vl/direct/qwen7b/m3cot`
-*   **CoT:** `cot/qwen7b/m3cot`
 *   **SinkTrack:** `sinktrack/qwen7b/m3cot`
 
 ### Step 5: Evaluate Results
@@ -85,7 +77,7 @@ To evaluate the performance of the generated results, run the evaluation script:
 ```bash
 python eval.py
 ```
-This will output the evaluation metrics for Direct, CoT, and SinkTrack methods.
+This will output the evaluation metrics for SinkTrack methods.
 
 ---
 
@@ -111,16 +103,10 @@ Download the **Llama-3.1-8B-Instruct** model.
 
 **Important:** Run the commands below from the `all_inference_codes/llama31` directory.
 
-Navigate to the `llama31` directory and run the inference scripts for different methods (Direct, CoT, and SinkTrack).
+Navigate to the `llama31` directory and run the inference scripts for SinkTrack.
 
 ```bash
 cd all_inference_codes/llama31   # from repo root; omit if already there
-
-# Run Direct Inference
-python direct.py
-
-# Run Chain-of-Thought (CoT) Inference
-python cot.py
 
 # Run SinkTrack Inference
 python run.py
@@ -128,7 +114,7 @@ python run.py
 
 The results are saved in a single directory:
 *   **Output directory:** `all_inference_codes/llama31/quac/`
-*   **Files:** `direct_323.jsonl`, `direct_500.jsonl`, `direct_900.jsonl`, and similarly `cot_*.jsonl` and `sinktrack_*.jsonl` for each method.
+*   **Files:** `sinktrack_*.jsonl`.
 
 ### Step 4: Evaluate Results
 
@@ -138,7 +124,7 @@ To evaluate the performance of the generated results, run the evaluation script:
 python new_scorer.py
 ```
 
-This will output the evaluation metrics (F1, HEQ, DHEQ, etc.) for the selected baseline across seeds. Use `--baseline direct`, `--baseline cot`, or the default SinkTrack; see `python new_scorer.py --help` for more options.
+This will output the evaluation metrics (F1, HEQ, DHEQ, etc.) for the selected baseline across seeds. See `python new_scorer.py --help` for more options.
 
 ---
 
@@ -155,12 +141,12 @@ To use a custom dataset:
     *   `answer`: Ground truth answer.
     *   `choices`: (Optional) Required if the task is multiple-choice.
 2.  **Placement:** Place the dataset in the `datasets` folder.
-3.  **Configuration:** Open `direct.py`, `cot.py`, and `run.py`. Modify the dataset loading paths to point to your new dataset directory.
+3.  **Configuration:** Open `run.py`. Modify the dataset loading paths to point to your new dataset directory.
 
 ### Changing the Model
 To use a different model:
 1.  **Download:** Download the desired model and place it in the `models` directory.
-2.  **Configuration:** Open `direct.py`, `cot.py`, and `run.py`. Update the model loading paths to point to the new model in the `models` directory.
+2.  **Configuration:** Open `run.py`. Update the model loading paths to point to the new model in the `models` directory.
 
 ---
 
